@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMFT MCQ — Units 3 & 4</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --unit3: #6366f1;
+    --unit4: #06b6d4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 20% 0%, rgba(99,102,241,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(6,182,212,0.06) 0%, transparent 60%);
+  }
+
+  /* HEADER */
+  .hero {
+    text-align: center;
+    padding: 56px 24px 32px;
+    position: relative;
+  }
+  .hero::after {
+    content: '';
+    display: block;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--unit3), var(--unit4));
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #e2e8f0 20%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .hero p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .badge-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 18px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .badge.u3 { border-color: var(--unit3); color: var(--unit3); background: rgba(99,102,241,0.08); }
+  .badge.u4 { border-color: var(--unit4); color: var(--unit4); background: rgba(6,182,212,0.08); }
+  .badge.cnt { border-color: var(--gold); color: var(--gold); background: rgba(245,158,11,0.08); }
+
+  /* SCOREBOARD */
+  .scoreboard {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    padding: 0 24px 32px;
+    flex-wrap: wrap;
+  }
+  .score-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 28px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .score-card .val {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent2);
+  }
+  .score-card .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .progress-wrap {
+    padding: 0 24px 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .progress-bar-bg {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--unit3), var(--unit4));
+    border-radius: 999px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    max-width: 900px;
+    margin: 0 auto 24px;
+    padding: 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 12px 22px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    padding: 0 24px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(59,130,246,0.08); }
+
+  /* QUESTIONS */
+  .questions-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+    animation: fadeUp 0.3s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .q-card.correct { border-color: var(--green); }
+  .q-card.wrong { border-color: var(--red); }
+
+  .q-header {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 22px 24px 16px;
+  }
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    padding-top: 3px;
+    min-width: 32px;
+  }
+  .q-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .q-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .q-tag.u3 { background: rgba(99,102,241,0.15); color: var(--unit3); }
+  .q-tag.u4 { background: rgba(6,182,212,0.12); color: var(--unit4); }
+  .q-tag.topic { background: rgba(245,158,11,0.1); color: var(--gold); }
+  .q-tag.tb { background: rgba(16,185,129,0.1); color: var(--green); }
+
+  .q-text {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 24px 20px 68px;
+  }
+  .opt-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    padding: 11px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.08);
+  }
+  .opt-btn .opt-letter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--border);
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: background 0.2s;
+  }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(59,130,246,0.12); }
+  .opt-btn.selected .opt-letter { background: var(--accent); color: #fff; }
+  .opt-btn.correct-ans { border-color: var(--green); background: rgba(16,185,129,0.1); }
+  .opt-btn.correct-ans .opt-letter { background: var(--green); color: #fff; }
+  .opt-btn.wrong-ans { border-color: var(--red); background: rgba(239,68,68,0.1); }
+  .opt-btn.wrong-ans .opt-letter { background: var(--red); color: #fff; }
+  .opt-btn:disabled { cursor: default; }
+
+  .q-footer {
+    padding: 0 24px 20px 68px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+  .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+  .explain-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    padding: 9px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .explain-btn:hover { color: var(--text); border-color: var(--muted); }
+
+  .result-msg {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+  .result-msg.correct { color: var(--green); background: rgba(16,185,129,0.1); }
+  .result-msg.wrong { color: var(--red); background: rgba(239,68,68,0.1); }
+
+  .explanation {
+    margin: 0 24px 18px 68px;
+    background: var(--surface2);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 12px 12px 0;
+    padding: 14px 16px;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: #94a3b8;
+    display: none;
+  }
+  .explanation.visible { display: block; }
+  .explanation strong { color: var(--text); }
+
+  /* SECTION HEADER CARD */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 0 4px;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 24px;
+    max-width: 900px;
+    margin: 8px auto 4px;
+  }
+  .section-divider .line { flex: 1; height: 1px; background: var(--border); }
+  .section-divider span {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--muted);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .dot.u3 { background: var(--unit3); }
+  .dot.u4 { background: var(--unit4); }
+
+  /* HIDDEN */
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>EMFT — MCQ Practice</h1>
+  <p>Electromagnetic Field Theory · Units 3 & 4 · Sadiku Textbook</p>
+  <div class="badge-row">
+    <span class="badge u3">Unit 3 · Sec 7.2–7.6, 8.2, 8.7–8.9</span>
+    <span class="badge u4">Unit 4 · Sec 9.1–9.5, 9.7, 10.1–10.9</span>
+    <span class="badge cnt" id="total-badge">80 Questions</span>
+  </div>
+</div>
+
+<div class="scoreboard">
+  <div class="score-card"><div class="val" id="sc-answered">0</div><div class="lbl">Answered</div></div>
+  <div class="score-card"><div class="val" id="sc-correct" style="color:var(--green)">0</div><div class="lbl">Correct</div></div>
+  <div class="score-card"><div class="val" id="sc-wrong" style="color:var(--red)">0</div><div class="lbl">Wrong</div></div>
+  <div class="score-card"><div class="val" id="sc-pct" style="color:var(--gold)">—</div><div class="lbl">Accuracy</div></div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg"><div class="progress-bar-fill" id="pbar"></div></div>
+  <div class="progress-label"><span>Progress</span><span id="pbar-label">0 / 80</span></div>
+</div>
+
+<div style="max-width:900px;margin:0 auto;">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterUnit('all',this)">All Questions</button>
+    <button class="tab-btn" onclick="filterUnit('u3',this)">Unit 3</button>
+    <button class="tab-btn" onclick="filterUnit('u4',this)">Unit 4</button>
+  </div>
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Topic:</span>
+  <button class="filter-btn active" onclick="filterTopic('all',this)">All</button>
+  <button class="filter-btn" onclick="filterTopic('biot-savart',this)">Biot-Savart</button>
+  <button class="filter-btn" onclick="filterTopic('ampere',this)">Ampere's Law</button>
+  <button class="filter-btn" onclick="filterTopic('flux',this)">Flux & Maxwell</button>
+  <button class="filter-btn" onclick="filterTopic('forces',this)">Magnetic Forces</button>
+  <button class="filter-btn" onclick="filterTopic('boundary',this)">Boundary Cond.</button>
+  <button class="filter-btn" onclick="filterTopic('inductance',this)">Inductance</button>
+  <button class="filter-btn" onclick="filterTopic('faraday',this)">Faraday's Law</button>
+  <button class="filter-btn" onclick="filterTopic('maxwell',this)">Maxwell's Eqns</button>
+  <button class="filter-btn" onclick="filterTopic('waves',this)">Wave Propagation</button>
+  <button class="filter-btn" onclick="filterTopic('polarisation',this)">Polarisation</button>
+  <button class="filter-btn" onclick="filterTopic('poynting',this)">Poynting Vector</button>
+  <button class="filter-btn" onclick="filterTopic('reflection',this)">Reflection</button>
+</div>
+
+<div class="questions-container" id="qcontainer"></div>
+
+<script>
+const questions = [
+  // ═══════════════════════════════════════════════════════════
+  // UNIT 3 — MAGNETOSTATICS (Sec 7.2–7.6, 8.2, 8.7–8.9)
+  // ═══════════════════════════════════════════════════════════
+
+  // --- 7.2 BIOT-SAVART'S LAW ---
+  {unit:'u3', topic:'biot-savart', tb:true,
+   q:"One of the following is NOT a source of magnetostatic fields:",
+   opts:["A DC current in a wire","A permanent magnet","An accelerated charge","An electric field linearly changing with time","A charged disk rotating at uniform speed"],
+   ans:2, explain:"An accelerated charge produces time-varying fields (radiation), not static magnetostatic fields. Magnetostatic fields require steady (DC) currents or permanent magnets."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"According to Biot-Savart's Law, the differential magnetic field intensity dH produced by a current element Idl is proportional to:",
+   opts:["Idl and inversely proportional to R","Idl × aR and inversely proportional to R²","Idl × aR and inversely proportional to R³","Idl · aR and inversely proportional to R²"],
+   ans:1, explain:"Biot-Savart's law: dH = (Idl × aR)/(4πR²). The cross product Idl × aR gives direction, and the magnitude falls off as 1/R²."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"For an infinitely long straight conductor carrying current I, the magnetic field intensity H at a perpendicular distance ρ from the conductor is:",
+   opts:["H = I/(2πρ) in the aρ direction","H = I/(2πρ) in the aφ direction","H = I/(4πρ) in the aφ direction","H = I/(πρ) in the aφ direction"],
+   ans:1, explain:"For an infinite straight wire: H = I/(2πρ) aφ. The field wraps around the wire according to the right-hand rule."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"The unit of magnetic field intensity H is:",
+   opts:["Tesla (T)","Weber/m² (Wb/m²)","Ampere/meter (A/m)","Henry/meter (H/m)"],
+   ans:2, explain:"H is measured in A/m (Ampere per meter). B (flux density) is in Tesla or Wb/m²."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"The relationship between B (magnetic flux density) and H (magnetic field intensity) in free space is:",
+   opts:["B = H/μ₀","B = μ₀H","B = ε₀H","B = H"],
+   ans:1, explain:"In free space, B = μ₀H where μ₀ = 4π × 10⁻⁷ H/m is the permeability of free space."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"For a finite-length straight conductor, the Biot-Savart law gives H at a perpendicular point P that depends on:",
+   opts:["Only the length of the conductor","Only the perpendicular distance ρ","Both the angles subtended at P and the distance ρ","Only the current magnitude"],
+   ans:2, explain:"For a finite conductor, H = I(sinα₂ − sinα₁)/(4πρ) aφ, where α₁ and α₂ are the angles at P subtended by the conductor ends, and ρ is the perpendicular distance."},
+
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"The z-axis carries a filamentary current of 10π A along az. What is H at (0, 5, 0)?",
+   opts:["H = ax A/m","H = −ax A/m","H = ay A/m","H = −ay A/m"],
+   ans:1, explain:"Using H = I/(2πρ) aφ, at (0,5,0), ρ = 5, so H = 10π/(2π×5) = 1 A/m. At this point aφ = −ax. Hence H = −ax A/m."},
+
+  // --- 7.3-7.4 AMPERE'S CIRCUITAL LAW ---
+  {unit:'u3', topic:'ampere', tb:false,
+   q:"Ampere's Circuital Law states that the line integral of H around a closed path is equal to:",
+   opts:["The magnetic flux through the enclosed surface","The total current enclosed by the path","Zero","The rate of change of flux through the surface"],
+   ans:1, explain:"∮H·dl = Ienc. Ampere's law: the closed line integral of H equals the total current enclosed by the path (Ienc)."},
+
+  {unit:'u3', topic:'ampere', tb:false,
+   q:"Ampere's Circuital Law is most easily applied when the current distribution has:",
+   opts:["Any arbitrary shape","Symmetry (planar, cylindrical, or toroidal)","Multiple current sources","Non-uniform current density"],
+   ans:1, explain:"Ampere's law is most useful when there is sufficient symmetry (like cylindrical, planar, or toroidal) to simplify the line integral, just as Gauss's law is easiest with symmetric charge distributions."},
+
+  {unit:'u3', topic:'ampere', tb:true,
+   q:"Plane y = 0 carries a uniform current of 30az mA/m. At (1, 10, −2), the magnetic field intensity is:",
+   opts:["−15ax mA/m","15ax mA/m","477.5ay μA/m","18.85ay mA/m"],
+   ans:0, explain:"For an infinite current sheet K = 30az mA/m on y=0: H = ½K × an. Above sheet (y>0), an = ay, so H = ½(30az × ay) = ½(−30ax) = −15ax mA/m."},
+
+  {unit:'u3', topic:'ampere', tb:false,
+   q:"For a toroid with N turns, radius r₀, carrying current I, the magnetic field intensity inside the toroid is:",
+   opts:["H = NI/(2πr₀)","H = NI/r₀","H = NI/(4πr₀)","H = 2NI/r₀"],
+   ans:0, explain:"Applying Ampere's law to the toroid: ∮H·dl = H(2πr₀) = NI, so H = NI/(2πr₀) inside the toroid."},
+
+  {unit:'u3', topic:'ampere', tb:true,
+   q:"Which of these statements is NOT characteristic of a static magnetic field?",
+   opts:["It is solenoidal","It is conservative","It has no sinks or sources","Magnetic flux lines are always closed"],
+   ans:1, explain:"A static magnetic field is NOT conservative (unlike electrostatic fields). ∮H·dl = Ienc ≠ 0 in general. Magnetic fields are solenoidal (∇·B = 0) with closed field lines."},
+
+  {unit:'u3', topic:'ampere', tb:false,
+   q:"The differential form of Ampere's Circuital Law for static fields is:",
+   opts:["∇ × H = ρv","∇ · H = J","∇ × H = J","∇ · H = 0"],
+   ans:2, explain:"The point (differential) form of Ampere's law for magnetostatics is ∇ × H = J, where J is the volume current density."},
+
+  // --- 7.5-7.6 MAGNETIC FLUX DENSITY & MAXWELL'S EQUATIONS ---
+  {unit:'u3', topic:'flux', tb:false,
+   q:"Gauss's Law for the magnetic field states:",
+   opts:["∮B·dS = Qenc/ε₀","∮B·dS = 0","∮B·dS = μ₀Ienc","∮H·dS = 0"],
+   ans:1, explain:"∮B·dS = 0 (fourth Maxwell's equation). This means no magnetic monopoles exist — magnetic field lines always close on themselves."},
+
+  {unit:'u3', topic:'flux', tb:false,
+   q:"The divergence form of Gauss's Law for magnetic fields is:",
+   opts:["∇·B = ρv","∇·B = 0","∇×B = 0","∇·B = μ₀J"],
+   ans:1, explain:"∇·B = 0 indicates there are no isolated magnetic charges (monopoles). This is one of Maxwell's four equations."},
+
+  {unit:'u3', topic:'flux', tb:true,
+   q:"Two identical coaxial circular coils carry the same current I but in opposite directions. The magnitude of B at a point on the axis midway between the coils is:",
+   opts:["Zero","The same as that produced by one coil","Twice that produced by one coil","Half that produced by one coil"],
+   ans:0, explain:"By symmetry, when identical coils carry currents in opposite directions, the fields at the midpoint are equal in magnitude but opposite in direction. They cancel, giving B = 0."},
+
+  {unit:'u3', topic:'flux', tb:true,
+   q:"One of these equations is NOT Maxwell's equation for a static electromagnetic field in a linear homogeneous medium:",
+   opts:["∇·B = 0","∇×D = 0","∮B·dl = μJ","∮D·dS = Q","∇²A = μJ"],
+   ans:4, explain:"∇²A = μJ is NOT a Maxwell's equation — it's the equation for the magnetic vector potential (Poisson's equation for A). The sign should be ∇²A = −μJ."},
+
+  {unit:'u3', topic:'flux', tb:false,
+   q:"The unit of magnetic flux (ψ) is:",
+   opts:["Tesla","Ampere-turn","Weber (Wb)","Henry"],
+   ans:2, explain:"Magnetic flux ψ = ∫B·dS is measured in Webers (Wb). Note: 1 Wb = 1 V·s. B (flux density) is in Wb/m² = Tesla."},
+
+  // --- 8.2 FORCES DUE TO MAGNETIC FIELDS ---
+  {unit:'u3', topic:'forces', tb:false,
+   q:"The Lorentz force on a moving charge Q with velocity u in fields E and B is:",
+   opts:["F = Q(E + B)","F = Q(E + u × B)","F = Q(E × B)","F = Q(u × B)"],
+   ans:1, explain:"The complete Lorentz force law: F = Q(E + u × B). In a purely magnetic field (E=0), F = Q(u × B). This force is always perpendicular to velocity, doing no work."},
+
+  {unit:'u3', topic:'forces', tb:false,
+   q:"The force on a current element Idl in a magnetic field B is:",
+   opts:["dF = I dl · B","dF = I dl × B","dF = I B × dl","dF = I dl + B"],
+   ans:1, explain:"The force on a current element is dF = I dl × B. This is derived from the Lorentz force by substituting dQ·u = I dl."},
+
+  {unit:'u3', topic:'forces', tb:true,
+   q:"Two thin parallel wires carry currents along the same direction. The force experienced by one due to the other is:",
+   opts:["Parallel to the lines","Perpendicular to the lines and attractive","Perpendicular to the lines and repulsive","Zero"],
+   ans:1, explain:"Parallel currents in the same direction attract each other. This follows from dF = Idl × B: the B field of one wire acts on the current of the other, producing an attractive force."},
+
+  {unit:'u3', topic:'forces', tb:false,
+   q:"The torque on a magnetic dipole m in a uniform field B is:",
+   opts:["T = m · B","T = m × B","T = m + B","T = m/B"],
+   ans:1, explain:"The torque on a magnetic dipole is T = m × B (analogous to p × E for electric dipole). The magnitude is T = mB sinθ where θ is the angle between m and B."},
+
+  {unit:'u3', topic:'forces', tb:false,
+   q:"A magnetic force on a moving charge does:",
+   opts:["Positive work always","Negative work always","No work (force is perpendicular to velocity)","Work that depends on direction"],
+   ans:2, explain:"The magnetic force F = Q(u × B) is always perpendicular to velocity u. Since power P = F·u = 0, the magnetic force does no work on a moving charge."},
+
+  // --- 8.7 MAGNETIC BOUNDARY CONDITIONS ---
+  {unit:'u3', topic:'boundary', tb:false,
+   q:"At the interface between two magnetic media with no surface current, the boundary condition for the normal component of B is:",
+   opts:["B1n = B2n","B1n ≠ B2n","μ₁H1n = μ₁H1n","H1n = H2n"],
+   ans:0, explain:"The normal component of B is continuous at a boundary: B1n = B2n. This follows from ∇·B = 0 applied to a pillbox Gaussian surface."},
+
+  {unit:'u3', topic:'boundary', tb:false,
+   q:"At a current-free interface between two magnetic media, the boundary condition for the tangential component of H is:",
+   opts:["H1t = H2t","H1t ≠ H2t","B1t/μ₁ ≠ B2t/μ₂","μ₁H1t = μ₂H2t"],
+   ans:0, explain:"At a current-free boundary, the tangential H is continuous: H1t = H2t (or equivalently B1t/μ₁ = B2t/μ₂). With surface current K: (H1 − H2) × an12 = K."},
+
+  {unit:'u3', topic:'boundary', tb:true,
+   q:"Which of these formulas about magnetic boundary conditions is WRONG?",
+   opts:["B1n = B2n","B₂ = √(B²2n + B²2t)","H1 = H2n + H2t","an21 × (H1 − H2) = K, where an21 is normal from region 2 to 1"],
+   ans:2, explain:"H1 = H1n + H1t (not H2n + H2t). The option incorrectly mixes subscripts. The correct expression for total H in region 1 is H1 = H1n + H1t."},
+
+  {unit:'u3', topic:'boundary', tb:false,
+   q:"The law of refraction for magnetic flux lines at a boundary (no surface current) states:",
+   opts:["tan θ₁/tan θ₂ = μ₁/μ₂","tan θ₁/tan θ₂ = μ₂/μ₁","sin θ₁/sin θ₂ = μ₁/μ₂","cos θ₁/cos θ₂ = μ₁/μ₂"],
+   ans:0, explain:"The law of refraction: tan θ₁/tan θ₂ = μ₁/μ₂. This is derived by combining the boundary conditions for B1n = B2n and H1t = H2t, analogous to Snell's law for light."},
+
+  {unit:'u3', topic:'boundary', tb:false,
+   q:"Which material requires the LEAST value of magnetic field strength to magnetize it?",
+   opts:["Nickel","Silver","Tungsten","Sodium chloride"],
+   ans:0, explain:"Nickel is a ferromagnetic material with very high magnetic susceptibility (χm >> 1). Ferromagnetics magnetize easily. Silver and tungsten are diamagnetic/paramagnetic with tiny susceptibility."},
+
+  {unit:'u3', topic:'boundary', tb:true,
+   q:"Which statement is NOT true of ferromagnetic materials?",
+   opts:["They have a large χm","They have a fixed value of μr","Energy loss is proportional to the area of hysteresis loop","They lose their nonlinearity above the Curie temperature"],
+   ans:1, explain:"Ferromagnetic materials do NOT have a fixed μr — their permeability is nonlinear and depends on the applied H field (hysteresis curve). Above the Curie temperature they become paramagnetic."},
+
+  // --- 8.8-8.9 INDUCTORS & MAGNETIC ENERGY ---
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"The inductance L of an inductor is defined as:",
+   opts:["L = Iψ/N","L = Nψ/I","L = NI/ψ","L = ψ/(NI)"],
+   ans:1, explain:"L = λ/I = Nψ/I, where λ = Nψ is the flux linkage, N is number of turns, ψ is flux per turn, and I is the current. Unit is Henry (H) = Wb/A."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"The energy stored in an inductor carrying current I with inductance L is:",
+   opts:["Wm = LI","Wm = LI²","Wm = ½LI²","Wm = 2LI²"],
+   ans:2, explain:"The magnetic energy stored in an inductor is Wm = ½LI², analogous to Wе = ½CV² for a capacitor. This energy is stored in the magnetic field."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"The magnetostatic energy density in a linear medium is:",
+   opts:["wm = ½μH","wm = ½μH²","wm = μH²","wm = B²/μ"],
+   ans:1, explain:"The magnetostatic energy density is wm = ½μH² = ½B·H = B²/(2μ) J/m³. This is analogous to the electrostatic energy density we = ½εE²."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"For a toroid with N turns, core permeability μ, mean radius r₀, and cross-sectional area A, the inductance is:",
+   opts:["L = μNA/r₀","L = μN²A/(2πr₀)","L = μNA/(2πr₀)","L = μN²A/r₀"],
+   ans:1, explain:"L = Nψ/I = N(BA)/I. Using H = NI/(2πr₀) and B = μH: L = μN²A/(2πr₀). The inductance increases as N²."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"Mutual inductance M₁₂ between two circuits is defined as:",
+   opts:["M₁₂ = N₂ψ₁₂/I₁","M₁₂ = N₁ψ₁₂/I₂","M₁₂ = N₁ψ₁₂/I₁","M₁₂ = N₂ψ₁₂/I₂"],
+   ans:1, explain:"M₁₂ = λ₁₂/I₂ = N₁ψ₁₂/I₂, where ψ₁₂ is the flux through circuit 1 due to current I₂ in circuit 2. In linear media, M₁₂ = M₂₁."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"The total energy in the magnetic field of two coupled inductors is:",
+   opts:["Wm = ½L₁I₁² + ½L₂I₂²","Wm = ½L₁I₁² + ½L₂I₂² ± M₁₂I₁I₂","Wm = ½(L₁+L₂)(I₁+I₂)²","Wm = L₁L₂I₁I₂"],
+   ans:1, explain:"Wm = ½L₁I₁² + ½L₂I₂² ± M₁₂I₁I₂. The + sign applies when both fields reinforce; − when they oppose each other."},
+
+  {unit:'u3', topic:'inductance', tb:false,
+   q:"The step to find self-inductance L of an inductor is (correct order):",
+   opts:["Choose coordinates → Find B → Find ψ → L = Nψ/I","Choose coordinates → Let current I → Find B → Find ψ → L = Nψ/I","Let current → Choose coordinates → Find ψ → Find B → L","Find ψ → Let current → Choose coordinates → Find B → L"],
+   ans:1, explain:"The systematic approach: (1) Choose coordinate system, (2) Let inductor carry current I, (3) Find B using Biot-Savart or Ampere's law, (4) Calculate ψ = ∫B·dS, (5) Compute L = Nψ/I."},
+
+  // ═══════════════════════════════════════════════════════════
+  // UNIT 4 — MAXWELL'S EQUATIONS & WAVE THEORY (Sec 9.1–9.5, 9.7, 10.1–10.9)
+  // ═══════════════════════════════════════════════════════════
+
+  // --- 9.1-9.2 FARADAY'S LAW ---
+  {unit:'u4', topic:'faraday', tb:true,
+   q:"The flux through each turn of a 100-turn coil is (t³ − 2t) mWb, where t is in seconds. The induced emf at t = 2 s is:",
+   opts:["1 V","−1 V","4 mV","0.4 V","−0.4 V"],
+   ans:1, explain:"Vemf = −N(dψ/dt). dψ/dt = (3t² − 2) mWb/s. At t=2: dψ/dt = (12−2) = 10 mWb/s. Vemf = −100 × 10 mWb/s = −1 V."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"Faraday's Law states that the induced emf in a closed circuit equals:",
+   opts:["The rate of change of magnetic flux linkage","The product of magnetic flux and resistance","The rate of change of electric field","The integral of H around the closed path"],
+   ans:0, explain:"Faraday's law: Vemf = −dλ/dt = −N(dψ/dt). The negative sign is due to Lenz's law — the induced emf opposes the change in flux."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"Lenz's Law states that the induced current flows in such a direction as to:",
+   opts:["Amplify the change in the original magnetic field","Oppose the change in the original magnetic field","Remain perpendicular to the magnetic field","Maintain a constant voltage"],
+   ans:1, explain:"Lenz's law: the induced current flows to produce a magnetic field that opposes the change in original flux. This is why the negative sign appears in Faraday's law."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"The three ways by which flux can vary with time (hence inducing emf) are:",
+   opts:["Static loop in static field; moving loop in static field; rotating loop in static field","Static loop in time-varying B; time-varying loop in static B; time-varying loop in time-varying B","Static field; moving field; rotating field","None of the above"],
+   ans:1, explain:"The three cases: (1) Stationary loop in time-varying B → transformer emf, (2) Time-varying loop in static B → motional emf, (3) Moving loop in time-varying B → combination of both."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"The Maxwell's equation derived from Faraday's law for time-varying fields in differential form is:",
+   opts:["∇×E = ∂B/∂t","∇×E = −∂B/∂t","∇·E = −∂B/∂t","∇×H = −∂B/∂t"],
+   ans:1, explain:"∇×E = −∂B/∂t (Faraday's equation in differential form). This replaces ∇×E = 0 of electrostatics, showing that a time-varying B field produces a non-conservative E field."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"The motional emf in a moving conductor of length l moving with velocity u in a static field B is:",
+   opts:["Vemf = ∮(E × B)·dl","Vemf = ∮(u × B)·dl","Vemf = B·l·u","Vemf = ∮E·dl"],
+   ans:1, explain:"The motional emf is Vemf = ∮Em·dl = ∮(u × B)·dl where Em = u × B is the motional electric field. This is due to the Lorentz force on charges in the moving conductor."},
+
+  // --- 9.3 DISPLACEMENT CURRENT ---
+  {unit:'u4', topic:'maxwell', tb:true,
+   q:"The concept of displacement current was a major contribution attributed to:",
+   opts:["Faraday","Lenz","Maxwell","Lorentz","Your professor"],
+   ans:2, explain:"Maxwell introduced displacement current Jd = ∂D/∂t to make Ampere's law consistent with the continuity equation. This was his major theoretical contribution, predicting EM waves."},
+
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"The displacement current density Jd is defined as:",
+   opts:["Jd = ∂B/∂t","Jd = ∂D/∂t","Jd = σE","Jd = ∂H/∂t"],
+   ans:1, explain:"Displacement current density Jd = ∂D/∂t = ε(∂E/∂t). Maxwell added this term to Ampere's law: ∇×H = J + ∂D/∂t. Without it, the continuity equation would be violated."},
+
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"Maxwell's modified Ampere's Circuital Law for time-varying fields is:",
+   opts:["∇×H = J","∇×H = J + ∂D/∂t","∇×H = ∂D/∂t","∇×H = J − ∂D/∂t"],
+   ans:1, explain:"∇×H = J + ∂D/∂t = J + Jd. The displacement current term ∂D/∂t allows EM waves to propagate through free space (where J=0)."},
+
+  // --- 9.4 MAXWELL'S EQUATIONS ---
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"Which of Maxwell's four equations expresses Faraday's law?",
+   opts:["∇·D = ρv","∇·B = 0","∇×E = −∂B/∂t","∇×H = J + ∂D/∂t"],
+   ans:2, explain:"∇×E = −∂B/∂t is Faraday's law (Maxwell's 3rd equation). The four are: (1) ∇·D=ρv (Gauss's), (2) ∇·B=0 (no monopoles), (3) ∇×E=−∂B/∂t (Faraday's), (4) ∇×H=J+∂D/∂t (Ampere-Maxwell)."},
+
+  {unit:'u4', topic:'maxwell', tb:true,
+   q:"An EM field is said to be not Maxwellian if it fails to satisfy Maxwell's equations. Which of the following fields in free space are NOT Maxwellian?",
+   opts:["H = cos x cos 10⁶t ay","E = 100 cos ωt ax","D = e⁻¹⁰ʸ sin(10⁵−10y) az","B = (1−ρ) sin ωt az"],
+   ans:1, explain:"E = 100 cos ωt ax depends only on t (not on space), so it cannot satisfy the wave equation ∇²E = με(∂²E/∂t²), as the spatial derivatives are zero while time derivatives are nonzero."},
+
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"In time-varying fields, the relationship between E and B for a conductor with conductivity σ is:",
+   opts:["∇×H = σE","∇×H = σE + ε(∂E/∂t)","∇×H = ε(∂E/∂t)","∇×E = σH"],
+   ans:1, explain:"Using J = σE and D = εE: ∇×H = J + ∂D/∂t = σE + ε(∂E/∂t). This is the full Ampere-Maxwell equation in a conducting medium."},
+
+  // --- 9.5 TIME-HARMONIC FIELDS ---
+  {unit:'u4', topic:'maxwell', tb:true,
+   q:"Which of the following statements is NOT true of a phasor?",
+   opts:["It may be a scalar or a vector","It is a time-dependent quantity","A phasor Vs may be represented as Vo/θ or Voejθ where Vo = |Vs|","It is a complex quantity"],
+   ans:1, explain:"A phasor is NOT time-dependent — it is a time-independent (frequency-domain) complex representation of a sinusoidal quantity. The time dependence (ejωt) is suppressed."},
+
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"If Es is the phasor form of E, the instantaneous E(x,y,z,t) is:",
+   opts:["E = Im(Es ejωt)","E = Es ejωt","E = Re(Es ejωt)","E = |Es| cos ωt"],
+   ans:2, explain:"E(x,y,z,t) = Re[Es(x,y,z) ejωt]. Using the cosine reference, the instantaneous field is the real part of the phasor multiplied by ejωt."},
+
+  {unit:'u4', topic:'maxwell', tb:false,
+   q:"In phasor form, ∂/∂t is replaced by:",
+   opts:["ω","jω","−jω","j/ω"],
+   ans:1, explain:"For time-harmonic (sinusoidal) fields, time differentiation ∂/∂t is replaced by jω in the phasor domain. This simplifies Maxwell's equations into algebraic equations."},
+
+  // --- 10.1-10.3 WAVE PROPAGATION IN LOSSY DIELECTRICS ---
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The propagation constant γ in a lossy medium is:",
+   opts:["γ = α + β","γ = α + jβ","γ = jβ","γ = α − jβ"],
+   ans:1, explain:"The propagation constant γ = α + jβ is complex, where α is the attenuation constant (Np/m) and β is the phase constant (rad/m). The wave varies as e⁻γz."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The attenuation constant α is measured in:",
+   opts:["rad/m","Ohms","Nepers/meter (Np/m)","Siemens/meter"],
+   ans:2, explain:"The attenuation constant α is measured in Np/m (Nepers per meter) or equivalently in dB/m. 1 Np corresponds to a reduction of e⁻¹ ≈ 37% of the original value."},
+
+  {unit:'u4', topic:'waves', tb:true,
+   q:"The ratio of conduction current density Jc to displacement current density Jd (loss tangent) in a lossy medium is:",
+   opts:["tan θ = σ/(ωε)","tan θ = ωε/σ","tan θ = σε/ω","tan θ = ω/(σε)"],
+   ans:0, explain:"Loss tangent tan θ = |Jcs|/|Jds| = σEs/(jωεEs) = σ/(ωε). A medium is a good conductor if σ >> ωε (tan θ >> 1) and a good dielectric if σ << ωε."},
+
+  {unit:'u4', topic:'waves', tb:true,
+   q:"Which of the following is NOT a correct form of the wave Ex = cos(ωt − βz)?",
+   opts:["cos(βz − ωt + 2π)","sin(βz − ωt − π/2)","cos(2πz/λ − 2πt/T)","Re(e⁻ʲ⁽ωt−βz⁾)","cos β(z − ut)"],
+   ans:1, explain:"sin(βz − ωt − π/2) = sin(βz − ωt)cos(π/2) − cos(βz − ωt)sin(π/2) = −cos(βz − ωt). This equals cos(ωt − βz) ONLY if we negate it. So this IS a valid form IF minus sign is included — option (b) with the stated form is incorrect."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"In a lossless dielectric (σ ≈ 0), the attenuation constant α and the intrinsic impedance η are:",
+   opts:["α = 0, η = √(μ/ε) ∠0°","α = 0, η = √(ε/μ) ∠0°","α ≠ 0, η is real","α = β = ω√(με)"],
+   ans:0, explain:"In a lossless dielectric: α = 0 (no attenuation), β = ω√(με), η = √(μ/ε)∠0° (purely real). E and H are in time phase with each other."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"For wave propagation in free space, the intrinsic impedance η₀ is approximately:",
+   opts:["120π ≈ 377 Ω","377π ≈ 1184 Ω","60π ≈ 188.5 Ω","240π ≈ 754 Ω"],
+   ans:0, explain:"The intrinsic impedance of free space η₀ = √(μ₀/ε₀) = 120π ≈ 377 Ω. In free space, θη = 0° so E and H are in phase."},
+
+  {unit:'u4', topic:'waves', tb:true,
+   q:"In a certain medium, E = 10 cos(10⁸t − 3y) ax V/m. What type of medium is it?",
+   opts:["Free space","Perfect dielectric","Lossless dielectric","Perfect conductor"],
+   ans:2, explain:"α = 0 (no e⁻αy attenuation factor), β = 3 rad/m. In free space, β = ω/c = 10⁸/(3×10⁸) = 1/3 ≠ 3. So it's NOT free space. Since there's no attenuation but β ≠ ω/c, it's a lossless dielectric with εr = 9."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The phase velocity of EM waves in free space is approximately:",
+   opts:["3 × 10⁶ m/s","3 × 10⁸ m/s","3 × 10¹⁰ m/s","1/(με)"],
+   ans:1, explain:"The speed of light c = 1/√(μ₀ε₀) ≈ 3 × 10⁸ m/s. This is the phase velocity of EM waves in free space."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The relationship between wavelength λ, phase velocity u, and frequency f is:",
+   opts:["λ = u/f","λ = f/u","λ = uf","λ = u²/f"],
+   ans:0, explain:"λ = u/f = 2π/β. This applies to all EM waves. In free space, λ = c/f. The frequency f = ω/(2π)."},
+
+  // --- 10.4 PLANE WAVES IN GOOD CONDUCTORS ---
+  {unit:'u4', topic:'waves', tb:false,
+   q:"In a good conductor (σ >> ωε), the attenuation constant α equals:",
+   opts:["α = √(πfμσ)","α = ωμ/σ","α = 0","α = ω√(με)"],
+   ans:0, explain:"For a good conductor: α = β = √(πfμσ). Both α and β are equal in a good conductor, and the intrinsic impedance η = √(ωμ/σ) ∠45°."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"In a good conductor, the phase difference between E and H fields is:",
+   opts:["0°","90°","45°","180°"],
+   ans:2, explain:"In a good conductor, η = √(ωμ/σ)∠45°, meaning E leads H by 45°. This is because the complex intrinsic impedance has a phase angle of 45°."},
+
+  {unit:'u4', topic:'waves', tb:true,
+   q:"Electromagnetic waves travel faster in conductors than in dielectrics:",
+   opts:["True","False"],
+   ans:1, explain:"FALSE. EM waves travel SLOWER in conductors. The phase velocity in a good conductor is u = √(2ω/μσ), which is much slower than the speed in free space. Good conductors also cause rapid attenuation."},
+
+  {unit:'u4', topic:'waves', tb:true,
+   q:"In a good conductor, E and H are in time phase:",
+   opts:["True","False"],
+   ans:1, explain:"FALSE. In a good conductor, E leads H by 45° (or H lags E by 45°) due to the complex intrinsic impedance η = √(ωμ/σ)∠45°. Only in lossless media are E and H in time phase."},
+
+  // --- SKIN DEPTH ---
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The skin depth δ (penetration depth) for a good conductor is:",
+   opts:["δ = 1/α = 1/√(πfμσ)","δ = α","δ = 1/β","δ = √(2/ωμσ)"],
+   ans:0, explain:"Skin depth δ = 1/α = 1/√(πfμσ). It represents the depth at which the field amplitude decreases to e⁻¹ ≈ 37% of its surface value. It decreases with increasing frequency."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The skin effect refers to the tendency of high-frequency currents to:",
+   opts:["Flow uniformly through the entire cross-section","Concentrate near the surface of a conductor","Travel faster in the conductor","Increase the DC resistance"],
+   ans:1, explain:"Skin effect: at high frequencies, current concentrates in a thin layer (skin depth δ) near the conductor surface. This increases effective resistance: Rac = l/(σδw) >> Rdc = l/(σS)."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The major factor for determining whether a medium is free space, lossless dielectric, lossy dielectric, or good conductor is:",
+   opts:["Attenuation constant","Constitutive parameters (σ, ε, μ)","Loss tangent σ/(ωε)","Reflection coefficient"],
+   ans:2, explain:"The loss tangent tan θ = σ/(ωε) is the key discriminator: (1) σ = 0 → free space/lossless dielectric, (2) σ << ωε → lossy dielectric, (3) σ >> ωε → good conductor."},
+
+  // --- 10.5-10.7 WAVE POLARISATION ---
+  {unit:'u4', topic:'polarisation', tb:false,
+   q:"The polarisation of an EM wave is defined as the locus of the tip of the:",
+   opts:["B field in time","E field in a plane perpendicular to propagation","H field in a plane parallel to propagation","S (Poynting) vector over time"],
+   ans:1, explain:"Polarisation is the locus traced by the tip of the E field vector in a plane perpendicular to the direction of wave propagation as a function of time."},
+
+  {unit:'u4', topic:'polarisation', tb:false,
+   q:"Linear polarisation occurs when:",
+   opts:["The two transverse components have equal magnitude","The phase difference Δφ = nπ (n = 0,1,2,...)","The phase difference Δφ = (2n+1)π/2","Both conditions above simultaneously"],
+   ans:1, explain:"A wave is linearly polarised when Δφ = φy − φx = nπ (integer multiples of π). The E field tip traces a straight line. This includes both in-phase (n=0) and anti-phase (n=1) cases."},
+
+  {unit:'u4', topic:'polarisation', tb:false,
+   q:"Circular polarisation occurs when:",
+   opts:["Eox = Eoy and Δφ = nπ","Eox ≠ Eoy and Δφ = (2n+1)π/2","Eox = Eoy and Δφ = (2n+1)π/2","Eox ≠ Eoy and Δφ = nπ"],
+   ans:2, explain:"Circular polarisation requires: (1) equal amplitudes Eox = Eoy = E₀, and (2) phase difference Δφ = ±(2n+1)π/2. The E field tip traces a circle: Ex² + Ey² = E₀²."},
+
+  {unit:'u4', topic:'polarisation', tb:false,
+   q:"Elliptical polarisation is the most general case and occurs when:",
+   opts:["Eox = Eoy and Δφ = (2n+1)π/2","Eox ≠ Eoy and Δφ = (2n+1)π/2","Eox = Eoy and Δφ = nπ","Both linear and circular polarisation conditions are met simultaneously"],
+   ans:1, explain:"Elliptical polarisation: Eox ≠ Eoy and Δφ = ±(2n+1)π/2. The tip traces an ellipse. Note: linear and circular are special cases of elliptical polarisation."},
+
+  {unit:'u4', topic:'polarisation', tb:false,
+   q:"AM broadcasting typically uses what type of polarisation?",
+   opts:["Horizontal linear","Circular","Vertical linear (to Earth's surface)","Elliptical"],
+   ans:2, explain:"AM broadcasting uses vertical linear polarisation (E field vertical to Earth's surface). FM broadcasting uses circular polarisation for better coverage in hilly terrain."},
+
+  // --- 10.8 POYNTING VECTOR ---
+  {unit:'u4', topic:'poynting', tb:true,
+   q:"The Poynting Vector physically denotes the power density leaving or entering a given volume in a time-varying field:",
+   opts:["True","False"],
+   ans:0, explain:"TRUE. The Poynting vector 𝒫 = E × H (W/m²) represents the instantaneous power density vector. Its surface integral gives the net power flowing out of a closed surface."},
+
+  {unit:'u4', topic:'poynting', tb:false,
+   q:"The Poynting vector 𝒫 is defined as:",
+   opts:["𝒫 = E · H","𝒫 = E × H","𝒫 = H × E","𝒫 = E × B"],
+   ans:1, explain:"The Poynting vector 𝒫 = E × H (W/m²). It is directed along the direction of wave propagation ak = aE × aH, perpendicular to both E and H fields."},
+
+  {unit:'u4', topic:'poynting', tb:false,
+   q:"Poynting's Theorem states that the net power flowing out of a volume equals:",
+   opts:["The ohmic losses within the volume","The rate of decrease of stored EM energy minus ohmic losses","The rate of increase of stored EM energy","The current flowing through the surface"],
+   ans:1, explain:"Poynting's theorem: ∮(E×H)·dS = −∂/∂t∫(½εE² + ½μH²)dv − ∫σE²dv. Net power out = rate of decrease in stored energy − ohmic losses."},
+
+  {unit:'u4', topic:'poynting', tb:false,
+   q:"The time-average Poynting vector (average power density) is given by:",
+   opts:["𝒫ave = ½Re(Es × Hs)","𝒫ave = ½Re(Es × H*s)","𝒫ave = Re(Es × H*s)","𝒫ave = Es × Hs"],
+   ans:1, explain:"𝒫ave = ½Re(Es × H*s) where H*s is the complex conjugate of Hs. This gives the time-averaged power density in W/m². The factor ½ comes from time-averaging cos² ωt = ½."},
+
+  {unit:'u4', topic:'poynting', tb:false,
+   q:"The direction of the Poynting vector for a uniform plane wave is:",
+   opts:["Along the E field direction","Along the H field direction","Perpendicular to both E and H (direction of propagation)","Opposite to the direction of propagation"],
+   ans:2, explain:"ak = aE × aH. The Poynting vector 𝒫 = E × H is perpendicular to both E and H, pointing in the direction of wave propagation. Also: ak × aE = aH and ak × aH = −aE."},
+
+  // --- 10.9 REFLECTION AT NORMAL INCIDENCE ---
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"When a plane wave is incident normally on the boundary between two media, the reflection coefficient Γ is defined as:",
+   opts:["Γ = Eto/Eio","Γ = Ero/Eio = (η₂−η₁)/(η₂+η₁)","Γ = Eio/Ero","Γ = (η₁−η₂)/(η₁+η₂)"],
+   ans:1, explain:"The reflection coefficient Γ = Ero/Eio = (η₂−η₁)/(η₂+η₁). It represents the fraction of the incident electric field that is reflected. Note: |Γ| ≤ 1."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"The transmission coefficient τ at a normal incidence boundary is:",
+   opts:["τ = (η₂−η₁)/(η₂+η₁)","τ = 2η₂/(η₂+η₁)","τ = 2η₁/(η₁+η₂)","τ = 1 − Γ"],
+   ans:1, explain:"The transmission coefficient τ = Eto/Eio = 2η₂/(η₂+η₁). The important relation is 1 + Γ = τ. Both Γ and τ are dimensionless and can be complex."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"When a wave in a lossless dielectric hits a perfect conductor (σ₂ → ∞), what happens?",
+   opts:["Γ = 1, τ = 1 (full transmission)","Γ = −1, τ = 0 (full reflection)","Γ = 0, τ = 1 (no reflection)","Γ = 0.5, τ = 0.5"],
+   ans:1, explain:"For a perfect conductor: η₂ = 0 (since σ₂→∞), so Γ = (0−η₁)/(0+η₁) = −1 and τ = 0. The wave is completely reflected. E₂ = 0 inside the conductor."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"The Standing Wave Ratio (SWR) s is defined as:",
+   opts:["s = (1−|Γ|)/(1+|Γ|)","s = (1+|Γ|)/(1−|Γ|)","s = |Γ|","s = 1/|Γ|"],
+   ans:1, explain:"SWR s = (1+|Γ|)/(1−|Γ|) = |E₁|max/|E₁|min. Since 0 ≤ |Γ| ≤ 1, the SWR is always ≥ 1. A perfect match (Γ=0) gives s=1; complete reflection (|Γ|=1) gives s→∞."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"A standing wave is formed when:",
+   opts:["A wave travels in only one direction","Two waves of equal amplitude travel in opposite directions","Two waves of unequal amplitude travel in the same direction","A wave enters a lossless medium"],
+   ans:1, explain:"A standing wave is formed by superposition of incident and reflected waves (equal amplitude, opposite directions). E₁ = 2Eio sin(βz) sin(ωt) — it oscillates in time but doesn't travel in space."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"At a normal incidence boundary between two lossless dielectrics (η₂ > η₁), where do voltage maxima of |E₁| occur?",
+   opts:["At z = −nλ/2 (n = 0,1,2,...)","At z = −(2n+1)λ/4","At the interface (z = 0) only","At z = nλ"],
+   ans:0, explain:"When Γ > 0 (η₂ > η₁): maxima of |E₁| occur at z = −nλ/2 from the boundary. Minima occur at z = −(2n+1)λ/4. Note that |H₁| maximum coincides with |E₁| minimum."},
+
+  {unit:'u4', topic:'reflection', tb:false,
+   q:"The relationship between reflection coefficient Γ and SWR s is:",
+   opts:["Γ = (s−1)/(s+1)","Γ = (s+1)/(s−1)","Γ = s − 1","Γ = 1/s"],
+   ans:0, explain:"Γ = (s−1)/(s+1), derived from s = (1+|Γ|)/(1−|Γ|) by solving for |Γ|. This relation is very useful in antenna/transmission line engineering."},
+
+  // Extra conceptual MCQs
+  {unit:'u3', topic:'biot-savart', tb:false,
+   q:"Oersted's discovery (1820) established the link between:",
+   opts:["Electrostatic fields and gravitational fields","Electrostatic fields and magnetostatic fields","Magnetic fields and thermal effects","Optical fields and electric fields"],
+   ans:1, explain:"Oersted in 1820 discovered that a current-carrying wire deflects a compass needle, establishing the link between electric current (moving charges) and magnetic fields."},
+
+  {unit:'u3', topic:'ampere', tb:false,
+   q:"Biot-Savart's law is to magnetostatics what _______ is to electrostatics:",
+   opts:["Gauss's law","Coulomb's law","Faraday's law","Poisson's equation"],
+   ans:1, explain:"Biot-Savart's law is the general law of magnetostatics, analogous to Coulomb's law in electrostatics. Both give the field due to a source, without requiring special symmetry."},
+
+  {unit:'u4', topic:'faraday', tb:false,
+   q:"A stationary loop in a time-varying B field produces what kind of emf?",
+   opts:["Motional emf","Transformer emf","Back emf","Contact emf"],
+   ans:1, explain:"A stationary loop in time-varying B produces transformer emf (named because it's the principle behind transformers). Vemf = −∫(∂B/∂t)·dS. Motional emf requires physical movement."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The Helmholtz equation (vector wave equation) in a lossy medium is:",
+   opts:["∇²Es − γ²Es = 0","∇²Es + γ²Es = 0","∇²Es = 0","∇Es = γEs"],
+   ans:0, explain:"The Helmholtz equation: ∇²Es − γ²Es = 0 (and similarly for Hs), where γ² = jωμ(σ + jωε). It is derived from Maxwell's equations and governs EM wave propagation."},
+
+  {unit:'u4', topic:'waves', tb:false,
+   q:"The 1 Np (neper) attenuation corresponds to a reduction in field amplitude of:",
+   opts:["50%","63.2% (to 36.8% of original)","70.7%","86.5%"],
+   ans:1, explain:"1 Np = e⁻¹ reduction, so the field drops to e⁻¹ ≈ 0.368 = 36.8% of original. In decibels: 1 Np = 20 log₁₀(e) ≈ 8.686 dB."},
+
+  {unit:'u4', topic:'poynting', tb:false,
+   q:"For a TEM wave, if ak, aE, aH are unit vectors of propagation, E field, and H field respectively, which relation is correct?",
+   opts:["ak × aE = aH","ak × aH = aE","aE × aH = −ak","aE × ak = aH"],
+   ans:0, explain:"For a TEM wave: ak × aE = aH, ak × aH = −aE, and aE × aH = ak. These three vectors form a right-handed coordinate system."},
+];
+
+let answers = {};
+let stats = { answered: 0, correct: 0, wrong: 0 };
+let currentUnit = 'all';
+let currentTopic = 'all';
+
+function getFilteredQuestions() {
+  return questions.filter((q, i) => {
+    const unitMatch = currentUnit === 'all' || q.unit === currentUnit;
+    const topicMatch = currentTopic === 'all' || q.topic === currentTopic;
+    return unitMatch && topicMatch;
+  });
+}
+
+function renderQuestions() {
+  const container = document.getElementById('qcontainer');
+  container.innerHTML = '';
+  const filtered = getFilteredQuestions();
+  
+  document.getElementById('total-badge').textContent = filtered.length + ' Questions';
+  document.getElementById('pbar-label').textContent = stats.answered + ' / ' + filtered.length;
+  
+  let lastUnit = null;
+  filtered.forEach((q, idx) => {
+    const globalIdx = questions.indexOf(q);
+    
+    if (q.unit !== lastUnit) {
+      const div = document.createElement('div');
+      div.className = 'section-divider';
+      const unitLabel = q.unit === 'u3'
+        ? '<span class="dot u3"></span> Unit 3 — Magnetostatics (Sec 7.2–7.6, 8.2, 8.7–8.9)'
+        : '<span class="dot u4"></span> Unit 4 — Maxwell\'s Equations & Wave Theory (Sec 9.1–9.5, 9.7, 10.1–10.9)';
+      div.innerHTML = '<div class="line"></div><span>' + unitLabel + '</span><div class="line"></div>';
+      container.appendChild(div);
+      lastUnit = q.unit;
+    }
+
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-' + globalIdx;
+    if (answers[globalIdx] !== undefined) {
+      card.classList.add(answers[globalIdx] === q.ans ? 'correct' : 'wrong');
+    }
+
+    const letters = ['A','B','C','D','E'];
+    const optsHTML = q.opts.map((o, oi) => {
+      let cls = 'opt-btn';
+      let dis = '';
+      if (answers[globalIdx] !== undefined) {
+        dis = 'disabled';
+        if (oi === q.ans) cls += ' correct-ans';
+        else if (oi === answers[globalIdx] && answers[globalIdx] !== q.ans) cls += ' wrong-ans';
+      } else if (answers[globalIdx] === oi) {
+        cls += ' selected';
+      }
+      return `<button class="${cls}" ${dis} onclick="selectOpt(${globalIdx}, ${oi})">
+        <span class="opt-letter">${letters[oi]}</span>${o}</button>`;
+    }).join('');
+
+    const resultHTML = answers[globalIdx] !== undefined
+      ? `<span class="result-msg ${answers[globalIdx] === q.ans ? 'correct' : 'wrong'}">
+          ${answers[globalIdx] === q.ans ? '✓ Correct!' : '✗ Incorrect — Correct answer: ' + letters[q.ans]}</span>`
+      : '';
+
+    const tbTag = q.tb ? '<span class="q-tag tb">📖 Textbook</span>' : '';
+    
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">Q${idx+1}</div>
+        <div style="flex:1">
+          <div class="q-meta">
+            <span class="q-tag ${q.unit}">${q.unit === 'u3' ? 'Unit 3' : 'Unit 4'}</span>
+            <span class="q-tag topic">${q.topic.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase())}</span>
+            ${tbTag}
+          </div>
+          <div class="q-text">${q.q}</div>
+        </div>
+      </div>
+      <div class="options-list">${optsHTML}</div>
+      <div class="q-footer">
+        <button class="submit-btn" id="sbtn-${globalIdx}" onclick="submitAnswer(${globalIdx})" ${answers[globalIdx] !== undefined ? 'disabled' : ''}>Submit</button>
+        <button class="explain-btn" onclick="toggleExplain(${globalIdx})">💡 Explanation</button>
+        ${resultHTML}
+      </div>
+      <div class="explanation" id="exp-${globalIdx}"><strong>Explanation:</strong> ${q.explain}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function selectOpt(qIdx, optIdx) {
+  if (answers[qIdx] !== undefined) return;
+  const card = document.getElementById('qcard-' + qIdx);
+  card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+  card.querySelectorAll('.opt-btn')[optIdx].classList.add('selected');
+  card._selected = optIdx;
+}
+
+function submitAnswer(qIdx) {
+  const card = document.getElementById('qcard-' + qIdx);
+  const selected = card.querySelectorAll('.opt-btn');
+  let picked = -1;
+  selected.forEach((b, i) => { if (b.classList.contains('selected')) picked = i; });
+  if (picked === -1) { alert('Please select an answer first!'); return; }
+  
+  const q = questions[qIdx];
+  answers[qIdx] = picked;
+  if (!stats.counted) stats.counted = {};
+  if (!stats.counted[qIdx]) {
+    stats.answered++;
+    stats.counted[qIdx] = true;
+    if (picked === q.ans) stats.correct++;
+    else stats.wrong++;
+  }
+  
+  updateScoreboard();
+  renderQuestions();
+}
+
+function toggleExplain(qIdx) {
+  const exp = document.getElementById('exp-' + qIdx);
+  if (exp) exp.classList.toggle('visible');
+}
+
+function updateScoreboard() {
+  document.getElementById('sc-answered').textContent = stats.answered;
+  document.getElementById('sc-correct').textContent = stats.correct;
+  document.getElementById('sc-wrong').textContent = stats.wrong;
+  document.getElementById('sc-pct').textContent = stats.answered > 0
+    ? Math.round(100 * stats.correct / stats.answered) + '%' : '—';
+  
+  const total = questions.length;
+  const pct = Math.round(100 * stats.answered / total);
+  document.getElementById('pbar').style.width = pct + '%';
+  document.getElementById('pbar-label').textContent = stats.answered + ' / ' + total;
+}
+
+function filterUnit(unit, btn) {
+  currentUnit = unit;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions();
+}
+
+function filterTopic(topic, btn) {
+  currentTopic = topic;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuestions();
+}
+
+renderQuestions();
+</script>
+</body>
+</html>
